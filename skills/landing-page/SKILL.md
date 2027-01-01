@@ -11,6 +11,16 @@ metadata:
 
 Production landing-page architecture optimizing LCP <= 2.5s, CLS <= 0.1, INP <= 200ms, semantic conversion hierarchy, progressive HTML forms, and zero-hydration static delivery.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-landing-page.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/landing-page/scripts/check-landing-page.mjs --json || node "$HOME/.agents/skills/landing-page/scripts/check-landing-page.mjs" --json || node "%USERPROFILE%/.agents/skills/landing-page/scripts/check-landing-page.mjs" --json || node .claude/skills/landing-page/scripts/check-landing-page.mjs --json || node .cursor/skills/landing-page/scripts/check-landing-page.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/landing-page/scripts/check-landing-page.mjs`, `.claude/skills/landing-page/scripts/check-landing-page.mjs`, `.cursor/skills/landing-page/scripts/check-landing-page.mjs` and global `-g` installs at `~/.agents/skills/landing-page/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Eliminating Cumulative Layout Shift (CLS) caused by web fonts, hero media, and late banners
 - Replacing heavy client-side JS bundles with semantic HTML5 `<picture>`, `<details>`, and progressive `<form>` elements
 - Auditing above-the-fold CTA clarity, structured metadata, and Core Web Vitals field budgets
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-landing-page.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/landing-page/scripts/check-landing-page.mjs --json || node .claude/skills/landing-page/scripts/check-landing-page.mjs --json || node .cursor/skills/landing-page/scripts/check-landing-page.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/landing-page/scripts/check-landing-page.mjs`, `.claude/skills/landing-page/scripts/check-landing-page.mjs`, or `.cursor/skills/landing-page/scripts/check-landing-page.mjs`.)*
 
 ## Architecture & Implementation Rules
 

@@ -11,6 +11,16 @@ metadata:
 
 Production cinematography prompt engineering for generative video models using declarative YAML shot lists, single-axis camera grammar, physical lens/shutter optics, motivated lighting, and cross-cut continuity bibles.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cinematic-camera-prompts.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json || node "$HOME/.agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs" --json || node "%USERPROFILE%/.agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs" --json || node .claude/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json || node .cursor/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs`, `.claude/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs`, `.cursor/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs` and global `-g` installs at `~/.agents/skills/cinematic-camera-prompts/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Translating director camera language (dolly-in, truck, whip-pan, crane-up, rack focus) into physically clear motion prompts
 - Preventing character wardrobe, lighting, and location drift across adjacent shots via a shared `continuity_bible`
 - Suppressing morphing, impossible camera spins, and synthetic gloss through structured lens and shutter specifications
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-cinematic-camera-prompts.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json || node .claude/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json || node .cursor/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs`, `.claude/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs`, or `.cursor/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs`.)*
 
 ## Architecture & Implementation Rules
 
