@@ -16,10 +16,10 @@ Production landing-page architecture optimizing LCP <= 2.5s, CLS <= 0.1, INP <= 
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-landing-page.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/landing-page/scripts/check-landing-page.mjs --json || node "$HOME/.agents/skills/landing-page/scripts/check-landing-page.mjs" --json || node "%USERPROFILE%/.agents/skills/landing-page/scripts/check-landing-page.mjs" --json || node .claude/skills/landing-page/scripts/check-landing-page.mjs --json || node .cursor/skills/landing-page/scripts/check-landing-page.mjs --json
+node .agents/skills/landing-page/scripts/check-landing-page.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/landing-page/scripts/check-landing-page.mjs`, `.claude/skills/landing-page/scripts/check-landing-page.mjs`, `.cursor/skills/landing-page/scripts/check-landing-page.mjs` and global `-g` installs at `~/.agents/skills/landing-page/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/landing-page/scripts/check-landing-page.mjs --json` or `node .cursor/skills/landing-page/scripts/check-landing-page.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-landing-page.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

@@ -16,10 +16,10 @@ Production cinematography prompt engineering for generative video models using d
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cinematic-camera-prompts.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json || node "$HOME/.agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs" --json || node "%USERPROFILE%/.agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs" --json || node .claude/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json || node .cursor/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json
+node .agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs`, `.claude/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs`, `.cursor/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs` and global `-g` installs at `~/.agents/skills/cinematic-camera-prompts/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json` or `node .cursor/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-cinematic-camera-prompts.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

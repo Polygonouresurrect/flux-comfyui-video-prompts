@@ -16,10 +16,10 @@ Production image processing and media pipeline patterns covering magic-byte vali
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-image.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/image/scripts/check-image.mjs --json || node "$HOME/.agents/skills/image/scripts/check-image.mjs" --json || node "%USERPROFILE%/.agents/skills/image/scripts/check-image.mjs" --json || node .claude/skills/image/scripts/check-image.mjs --json || node .cursor/skills/image/scripts/check-image.mjs --json
+node .agents/skills/image/scripts/check-image.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/image/scripts/check-image.mjs`, `.claude/skills/image/scripts/check-image.mjs`, `.cursor/skills/image/scripts/check-image.mjs` and global `-g` installs at `~/.agents/skills/image/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/image/scripts/check-image.mjs --json` or `node .cursor/skills/image/scripts/check-image.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-image.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
