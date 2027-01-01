@@ -1,12 +1,10 @@
 {
-  "name": "flux-image-generation-skill-tools",
-  "version": "2.4.3",
+  "name": "@polygonouresurrect/flux-image-generation-check",
+  "version": "2.4.0",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "scripts": {
-    "check": "node scripts/check-flux-image-generation.mjs --json",
-    "check:strict": "node scripts/check-flux-image-generation.mjs --strict",
-    "check:schema": "node scripts/check-flux-image-generation.mjs --schema"
+  "dependencies": {
+    "@tsconfig/strictest": "^2.0.5"
   }
 }
