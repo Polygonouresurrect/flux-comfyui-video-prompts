@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Polygonouresurrect/flux-comfyui-video-prompts (edition bb40ef2e33c2)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "image";
 const SKILL_TITLE = "Image";

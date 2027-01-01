@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Polygonouresurrect/flux-comfyui-video-prompts (edition 97109e0a74bf)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "cinematic-camera-prompts";
 const SKILL_TITLE = "Cinematic Camera Prompts";

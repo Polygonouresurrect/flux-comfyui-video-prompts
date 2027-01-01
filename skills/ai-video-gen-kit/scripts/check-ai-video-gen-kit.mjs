@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Polygonouresurrect/flux-comfyui-video-prompts (edition 9c8ed1b1cdb9)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "ai-video-gen-kit";
 const SKILL_TITLE = "AI Video Gen Kit";
