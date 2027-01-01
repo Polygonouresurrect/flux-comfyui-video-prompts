@@ -4,7 +4,7 @@ description: "Production FLUX diffusion inference architecture covering bfloat16
 license: MIT
 metadata:
   category: "AI Image Generation"
-  version: "2.4.3"
+  version: "2.4.0"
 ---
 
 # FLUX Image Generation
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Preventing CUDA out-of-memory crashes via pixel-budget caps, VAE tiling/slicing, and sequential/model CPU offload
 - Enforcing deterministic `torch.Generator` seeding, guidance/step guardrails, and reproducible model revisions
 - Isolating single-GPU inference queues with strict per-request timeout and VRAM recovery semantics
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-flux-image-generation.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/flux-image-generation/scripts/check-flux-image-generation.mjs --json || node .claude/skills/flux-image-generation/scripts/check-flux-image-generation.mjs --json || node .cursor/skills/flux-image-generation/scripts/check-flux-image-generation.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/flux-image-generation/scripts/check-flux-image-generation.mjs`, `.claude/skills/flux-image-generation/scripts/check-flux-image-generation.mjs`, or `.cursor/skills/flux-image-generation/scripts/check-flux-image-generation.mjs`.)*
 
 ## Architecture & Implementation Rules
 

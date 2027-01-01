@@ -4,7 +4,7 @@ description: "Production iOS native engineering patterns for Swift 6 strict conc
 license: MIT
 metadata:
   category: "Apple iOS Native"
-  version: "2.4.3"
+  version: "2.4.0"
 ---
 
 # iOS
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Eliminating data races, retain cycles, and MainActor starvation across async iOS networking and persistence layers
 - Designing `Package.swift` modular feature targets, Sendable domain models, and deterministic XCTest / Swift Testing suites
 - Auditing Dynamic Type, VoiceOver accessibility, background lifecycle handling, and Keychain credential storage
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-ios.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/ios/scripts/check-ios.mjs --json || node .claude/skills/ios/scripts/check-ios.mjs --json || node .cursor/skills/ios/scripts/check-ios.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/ios/scripts/check-ios.mjs`, `.claude/skills/ios/scripts/check-ios.mjs`, or `.cursor/skills/ios/scripts/check-ios.mjs`.)*
 
 ## Architecture & Implementation Rules
 

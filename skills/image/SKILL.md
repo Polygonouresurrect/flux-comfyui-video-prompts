@@ -4,7 +4,7 @@ description: "Production image processing and media pipeline patterns covering m
 license: MIT
 metadata:
   category: "AI Image Generation"
-  version: "2.4.3"
+  version: "2.4.0"
 ---
 
 # Image
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Hardening upload endpoints against decompression bombs, SVG script payloads, and polyglot files
 - Eliminating libvips native memory bloat and unbounded decode buffers under concurrent load
 - Preserving sRGB/Display-P3 color accuracy while stripping GPS and camera EXIF metadata
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-image.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/image/scripts/check-image.mjs --json || node .claude/skills/image/scripts/check-image.mjs --json || node .cursor/skills/image/scripts/check-image.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/image/scripts/check-image.mjs`, `.claude/skills/image/scripts/check-image.mjs`, or `.cursor/skills/image/scripts/check-image.mjs`.)*
 
 ## Architecture & Implementation Rules
 

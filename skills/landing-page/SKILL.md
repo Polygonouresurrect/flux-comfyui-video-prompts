@@ -4,7 +4,7 @@ description: "Production landing-page architecture optimizing LCP <= 2.5s, CLS <
 license: MIT
 metadata:
   category: "Growth SEO & Marketing"
-  version: "2.4.3"
+  version: "2.4.0"
 ---
 
 # Landing Page
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Eliminating Cumulative Layout Shift (CLS) caused by web fonts, hero media, and late banners
 - Replacing heavy client-side JS bundles with semantic HTML5 `<picture>`, `<details>`, and progressive `<form>` elements
 - Auditing above-the-fold CTA clarity, structured metadata, and Core Web Vitals field budgets
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-landing-page.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/landing-page/scripts/check-landing-page.mjs --json || node .claude/skills/landing-page/scripts/check-landing-page.mjs --json || node .cursor/skills/landing-page/scripts/check-landing-page.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/landing-page/scripts/check-landing-page.mjs`, `.claude/skills/landing-page/scripts/check-landing-page.mjs`, or `.cursor/skills/landing-page/scripts/check-landing-page.mjs`.)*
 
 ## Architecture & Implementation Rules
 
