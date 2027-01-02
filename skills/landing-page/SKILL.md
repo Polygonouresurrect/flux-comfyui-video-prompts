@@ -1,6 +1,6 @@
 ---
 name: landing-page
-description: "Production landing-page architecture optimizing LCP <= 2.5s, CLS <= 0.1, INP <= 200ms, semantic conversion hierarchy, progressive HTML forms, and zero-hydration static delivery (run `node .agents/skills/landing-page/scripts/check-landing-page.mjs --json` first to inspect workspace baseline)"
+description: "Production landing-page architecture optimizing LCP <= 2.5s, CLS <= 0.1, INP <= 200ms, semantic conversion hierarchy, progressive HTML forms, and zero-hydration static delivery."
 license: MIT
 metadata:
   category: "Growth SEO & Marketing"
@@ -11,15 +11,19 @@ metadata:
 
 Production landing-page architecture optimizing LCP <= 2.5s, CLS <= 0.1, INP <= 200ms, semantic conversion hierarchy, progressive HTML forms, and zero-hydration static delivery.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-landing-page.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Polygonouresurrect/flux-comfyui-video-prompts@landing-page -y && node .agents/skills/landing-page/scripts/check-landing-page.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/landing-page/scripts/check-landing-page.mjs`, `.cursor/skills/landing-page/scripts/check-landing-page.mjs`, or `.claude/skills/landing-page/scripts/check-landing-page.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/landing-page/scripts/check-landing-page.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/landing-page/scripts/check-landing-page.mjs --json` or `node .cursor/skills/landing-page/scripts/check-landing-page.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-landing-page.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

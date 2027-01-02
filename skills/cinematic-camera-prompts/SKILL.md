@@ -1,6 +1,6 @@
 ---
 name: cinematic-camera-prompts
-description: "Production cinematography prompt engineering for generative video models using declarative YAML shot lists, single-axis camera grammar, physical lens/shutter optics, motivated lighting, and cross-cut continuity bibles (run `node .agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json` first to inspect workspace baseline)"
+description: "Production cinematography prompt engineering for generative video models using declarative YAML shot lists, single-axis camera grammar, physical lens/shutter optics, motivated lighting, and cross-cut continuity bibles."
 license: MIT
 metadata:
   category: "Video Prompt Engineering"
@@ -11,15 +11,19 @@ metadata:
 
 Production cinematography prompt engineering for generative video models using declarative YAML shot lists, single-axis camera grammar, physical lens/shutter optics, motivated lighting, and cross-cut continuity bibles.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cinematic-camera-prompts.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Polygonouresurrect/flux-comfyui-video-prompts@cinematic-camera-prompts -y && node .agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs`, `.cursor/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs`, or `.claude/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json` or `node .cursor/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-cinematic-camera-prompts.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
