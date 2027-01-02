@@ -1,6 +1,6 @@
 ---
 name: image
-description: "Production image processing and media pipeline patterns covering magic-byte validation, decompression-bomb pixel caps, EXIF stripping, and bounded libvips streaming."
+description: "Production image processing and media pipeline patterns covering magic-byte validation, decompression-bomb pixel caps, EXIF stripping, and bounded libvips streaming (run `node .agents/skills/image/scripts/check-image.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "AI Image Generation"

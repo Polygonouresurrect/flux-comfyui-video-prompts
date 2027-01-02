@@ -1,6 +1,6 @@
 ---
 name: landing-page
-description: "Production landing-page architecture optimizing LCP <= 2.5s, CLS <= 0.1, INP <= 200ms, semantic conversion hierarchy, progressive HTML forms, and zero-hydration static delivery."
+description: "Production landing-page architecture optimizing LCP <= 2.5s, CLS <= 0.1, INP <= 200ms, semantic conversion hierarchy, progressive HTML forms, and zero-hydration static delivery (run `node .agents/skills/landing-page/scripts/check-landing-page.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Growth SEO & Marketing"

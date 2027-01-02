@@ -1,6 +1,6 @@
 ---
 name: cinematic-camera-prompts
-description: "Production cinematography prompt engineering for generative video models using declarative YAML shot lists, single-axis camera grammar, physical lens/shutter optics, motivated lighting, and cross-cut continuity bibles."
+description: "Production cinematography prompt engineering for generative video models using declarative YAML shot lists, single-axis camera grammar, physical lens/shutter optics, motivated lighting, and cross-cut continuity bibles (run `node .agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Video Prompt Engineering"

@@ -1,6 +1,6 @@
 ---
 name: ios
-description: "Production iOS native engineering patterns for Swift 6 strict concurrency, actor isolation, @Observable SwiftUI state, structured cancellation, and Keychain-safe networking."
+description: "Production iOS native engineering patterns for Swift 6 strict concurrency, actor isolation, @Observable SwiftUI state, structured cancellation, and Keychain-safe networking (run `node .agents/skills/ios/scripts/check-ios.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Apple iOS Native"

@@ -1,6 +1,6 @@
 ---
 name: flux-image-generation
-description: "Production FLUX diffusion inference architecture covering bfloat16 precision, deterministic seeded generation, multiples-of-16 dimension guards, VAE slicing/tiling, and GPU VRAM hygiene."
+description: "Production FLUX diffusion inference architecture covering bfloat16 precision, deterministic seeded generation, multiples-of-16 dimension guards, VAE slicing/tiling, and GPU VRAM hygiene (run `node .agents/skills/flux-image-generation/scripts/check-flux-image-generation.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "AI Image Generation"
