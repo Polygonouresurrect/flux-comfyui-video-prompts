@@ -106,27 +106,27 @@ shots:
 
 ## Cinematic Camera Prompts Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Cinematic Camera Prompts modules, use the bundled read-only workspace inspector to inspect `prompts/shots/noir_alley_shotlist.yaml`, `package.json`, target `*.yaml, *.yml` files, and Cinematic Camera Prompts architectural gates (`sharedContinuityBibleAndNegativeTokens`, `physicalLensAndSingleAxisCameraMovement`, `parallaxDepthLayersAndBoundedDuration`, `noMultiAxisConflictingCameraRigHygiene`) before modifying files:
+When implementing, refactoring, or auditing Cinematic Camera Prompts modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `prompts/shots/noir_alley_shotlist.yaml`, `package.json`, target `*.yaml, *.yml` files, and Cinematic Camera Prompts architectural gates (`sharedContinuityBibleAndNegativeTokens`, `physicalLensAndSingleAxisCameraMovement`, `parallaxDepthLayersAndBoundedDuration`, `noMultiAxisConflictingCameraRigHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/cinematic-camera-prompts` or `.claude/skills/cinematic-camera-prompts`, run the corresponding `scripts/check-cinematic-camera-prompts.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/cinematic-camera-prompts`, `.claude/skills/cinematic-camera-prompts`, `.windsurf/skills/cinematic-camera-prompts`, or `skills/cinematic-camera-prompts`, replace `.agents/skills/cinematic-camera-prompts` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`cinematicShotlistYamlReady`, `targetFilesFound`, `sharedContinuityBibleAndNegativeTokens`, `physicalLensAndSingleAxisCameraMovement`, `parallaxDepthLayersAndBoundedDuration`, `noMultiAxisConflictingCameraRigHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`cinematicShotlistYamlReady`, `targetFilesFound`, `sharedContinuityBibleAndNegativeTokens`, `physicalLensAndSingleAxisCameraMovement`, `parallaxDepthLayersAndBoundedDuration`, `noMultiAxisConflictingCameraRigHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `cinematicShotlistYamlReady`, `targetFilesFound`, `sharedContinuityBibleAndNegativeTokens`, `physicalLensAndSingleAxisCameraMovement`, `parallaxDepthLayersAndBoundedDuration`, or `noMultiAxisConflictingCameraRigHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Cinematic Camera Prompts manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Define the shared `continuity_bible` (character, wardrobe, palette, motivated light) before drafting individual shot camera axes. Run `node .agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Define the shared `continuity_bible` (character, wardrobe, palette, motivated light) before drafting individual shot camera axes.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/cinematic-camera-prompts/scripts/check-cinematic-camera-prompts.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
