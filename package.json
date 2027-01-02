@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (flux-image-generation, comfyui-video-workflow, cinematic-camera-prompts, ai-video-gen-kit, image).",
+  "description": "Production AI coding agent skills and workspace verification rules (ai-video-gen-kit, cinematic-camera-prompts, comfyui-video-workflow, flux-image-generation, game-dev).",
   "scripts": {
-    "check": "node skills/flux-image-generation/scripts/check-flux-image-generation.mjs --json",
-    "check:strict": "node skills/flux-image-generation/scripts/check-flux-image-generation.mjs --strict",
-    "test": "node skills/flux-image-generation/scripts/check-flux-image-generation.mjs --json"
+    "postinstall": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json",
+    "prepare": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json",
+    "check": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json",
+    "check:strict": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --strict",
+    "test": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json"
   }
 }

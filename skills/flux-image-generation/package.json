@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-flux-image-generation.mjs --json",
+    "prepare": "node scripts/check-flux-image-generation.mjs --json",
     "check": "node scripts/check-flux-image-generation.mjs --json",
     "check:strict": "node scripts/check-flux-image-generation.mjs --strict",
-    "check:schema": "node scripts/check-flux-image-generation.mjs --schema"
+    "check:schema": "node scripts/check-flux-image-generation.mjs --schema",
+    "test": "node scripts/check-flux-image-generation.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"
