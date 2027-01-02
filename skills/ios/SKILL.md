@@ -1,6 +1,6 @@
 ---
 name: ios
-description: "Production iOS native engineering patterns for Swift 6 strict concurrency, actor isolation, @Observable SwiftUI state, structured cancellation, and Keychain-safe networking."
+description: "Production iOS native engineering patterns for Swift 6 strict concurrency, actor isolation, @Observable SwiftUI state, structured cancellation, and Keychain-safe networking. Includes bundled read-only workspace baseline inspector (`node .agents/skills/ios/scripts/check-ios.mjs --json`)."
 license: MIT
 metadata:
   category: "Apple iOS Native"
@@ -11,7 +11,7 @@ metadata:
 
 Production iOS native engineering patterns for Swift 6 strict concurrency, actor isolation, @Observable SwiftUI state, structured cancellation, and Keychain-safe networking.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Polygonouresurrect/flux-comfyui-video-prompts@ios -y && node .agents/skills/ios/scripts/check-ios.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/ios/scripts/check-ios.mjs`, `.cursor/skills/ios/scripts/check-ios.mjs`, or `.claude/skills/ios/scripts/check-ios.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/ios/scripts/check-ios.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/ios/scripts/check-ios.mjs --json` (or `node .cursor/skills/ios/scripts/check-ios.mjs --json` / `node .claude/skills/ios/scripts/check-ios.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/ios/scripts/check-ios.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 ---
 name: image
-description: "Production image processing and media pipeline patterns covering magic-byte validation, decompression-bomb pixel caps, EXIF stripping, and bounded libvips streaming."
+description: "Production image processing and media pipeline patterns covering magic-byte validation, decompression-bomb pixel caps, EXIF stripping, and bounded libvips streaming. Includes bundled read-only workspace baseline inspector (`node .agents/skills/image/scripts/check-image.mjs --json`)."
 license: MIT
 metadata:
   category: "AI Image Generation"
@@ -11,7 +11,7 @@ metadata:
 
 Production image processing and media pipeline patterns covering magic-byte validation, decompression-bomb pixel caps, EXIF stripping, and bounded libvips streaming.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Polygonouresurrect/flux-comfyui-video-prompts@image -y && node .agents/skills/image/scripts/check-image.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/image/scripts/check-image.mjs`, `.cursor/skills/image/scripts/check-image.mjs`, or `.claude/skills/image/scripts/check-image.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/image/scripts/check-image.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/image/scripts/check-image.mjs --json` (or `node .cursor/skills/image/scripts/check-image.mjs --json` / `node .claude/skills/image/scripts/check-image.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/image/scripts/check-image.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

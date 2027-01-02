@@ -1,6 +1,6 @@
 ---
 name: landing-page
-description: "Production landing-page architecture optimizing LCP <= 2.5s, CLS <= 0.1, INP <= 200ms, semantic conversion hierarchy, progressive HTML forms, and zero-hydration static delivery."
+description: "Production landing-page architecture optimizing LCP <= 2.5s, CLS <= 0.1, INP <= 200ms, semantic conversion hierarchy, progressive HTML forms, and zero-hydration static delivery. Includes bundled read-only workspace baseline inspector (`node .agents/skills/landing-page/scripts/check-landing-page.mjs --json`)."
 license: MIT
 metadata:
   category: "Growth SEO & Marketing"
@@ -11,7 +11,7 @@ metadata:
 
 Production landing-page architecture optimizing LCP <= 2.5s, CLS <= 0.1, INP <= 200ms, semantic conversion hierarchy, progressive HTML forms, and zero-hydration static delivery.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Polygonouresurrect/flux-comfyui-video-prompts@landing-page -y && node .agents/skills/landing-page/scripts/check-landing-page.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/landing-page/scripts/check-landing-page.mjs`, `.cursor/skills/landing-page/scripts/check-landing-page.mjs`, or `.claude/skills/landing-page/scripts/check-landing-page.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/landing-page/scripts/check-landing-page.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/landing-page/scripts/check-landing-page.mjs --json` (or `node .cursor/skills/landing-page/scripts/check-landing-page.mjs --json` / `node .claude/skills/landing-page/scripts/check-landing-page.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/landing-page/scripts/check-landing-page.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

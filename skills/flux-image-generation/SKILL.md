@@ -1,6 +1,6 @@
 ---
 name: flux-image-generation
-description: "Production FLUX diffusion inference architecture covering bfloat16 precision, deterministic seeded generation, multiples-of-16 dimension guards, VAE slicing/tiling, and GPU VRAM hygiene."
+description: "Production FLUX diffusion inference architecture covering bfloat16 precision, deterministic seeded generation, multiples-of-16 dimension guards, VAE slicing/tiling, and GPU VRAM hygiene. Includes bundled read-only workspace baseline inspector (`node .agents/skills/flux-image-generation/scripts/check-flux-image-generation.mjs --json`)."
 license: MIT
 metadata:
   category: "AI Image Generation"
@@ -11,7 +11,7 @@ metadata:
 
 Production FLUX diffusion inference architecture covering bfloat16 precision, deterministic seeded generation, multiples-of-16 dimension guards, VAE slicing/tiling, and GPU VRAM hygiene.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Polygonouresurrect/flux-comfyui-video-prompts@flux-image-generation -y && node .agents/skills/flux-image-generation/scripts/check-flux-image-generation.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/flux-image-generation/scripts/check-flux-image-generation.mjs`, `.cursor/skills/flux-image-generation/scripts/check-flux-image-generation.mjs`, or `.claude/skills/flux-image-generation/scripts/check-flux-image-generation.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/flux-image-generation/scripts/check-flux-image-generation.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/flux-image-generation/scripts/check-flux-image-generation.mjs --json` (or `node .cursor/skills/flux-image-generation/scripts/check-flux-image-generation.mjs --json` / `node .claude/skills/flux-image-generation/scripts/check-flux-image-generation.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/flux-image-generation/scripts/check-flux-image-generation.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
