@@ -4,7 +4,7 @@ description: "Production image processing and media pipeline patterns covering m
 license: MIT
 metadata:
   category: "AI Image Generation"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Image

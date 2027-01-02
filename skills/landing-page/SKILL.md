@@ -4,7 +4,7 @@ description: "Production landing-page architecture optimizing LCP <= 2.5s, CLS <
 license: MIT
 metadata:
   category: "Growth SEO & Marketing"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Landing Page

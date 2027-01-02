@@ -1,13 +1,13 @@
 {
   "name": "@polygonouresurrect/flux-comfyui-video-prompts",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "private": true,
   "type": "module",
+  "license": "MIT",
   "description": "Production AI coding agent skills and workspace verification rules (flux-image-generation, comfyui-video-workflow, cinematic-camera-prompts, ai-video-gen-kit, image).",
   "scripts": {
-    "postinstall": "node skills/flux-image-generation/scripts/check-flux-image-generation.mjs --json",
-    "prepare": "node skills/flux-image-generation/scripts/check-flux-image-generation.mjs --json",
     "check": "node skills/flux-image-generation/scripts/check-flux-image-generation.mjs --json",
+    "check:strict": "node skills/flux-image-generation/scripts/check-flux-image-generation.mjs --strict",
     "test": "node skills/flux-image-generation/scripts/check-flux-image-generation.mjs --json"
   }
 }

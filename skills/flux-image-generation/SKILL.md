@@ -4,7 +4,7 @@ description: "Production FLUX diffusion inference architecture covering bfloat16
 license: MIT
 metadata:
   category: "AI Image Generation"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # FLUX Image Generation
